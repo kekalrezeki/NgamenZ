@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ngamen.Online — Upload & Listen</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎤 Ngamen.Online by K2</h1>
+    <div class="auth-area">
+      <span id="userName"></span>
+      <button id="btnLogin">Login Google</button>
+      <button id="btnLogout" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="uploadCard">
+      <h2>Upload Song (MP3) — Login required</h2>
+
+      <input type="text" id="title" placeholder="Song title" />
+      <input type="text" id="artist" placeholder="Artist (optional)" />
+      <input type="text" id="genre" placeholder="Genre (Rock, Pop, Jazz...)" />
+      <input type="text" id="donation" placeholder="Donation link (Saweria...) Opsional" />
+      <input type="file" id="fileInput" accept="audio/mp3" />
+      <button id="btnUpload" disabled>Upload (Login required)</button>
+
+      <div id="progressWrap" class="progress-wrap" style="display:none;">
+        <div id="progressBar" class="progress-bar"></div>
+        <div id="progressText" class="progress-text">0%</div>
+      </div>
+
+      <p id="statusText" class="muted"></p>
+    </section>
+
+    <section class="card" id="browseCard">
+      <h2>Browse / Search</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search title or genre" />
+        <select id="genreFilter">
+          <option value="">All genres</option>
+          <option>Pop</option>
+          <option>Rock</option>
+          <option>Jazz</option>
+          <option>Acoustic</option>
+          <option>EDM</option>
+          <option>Dangdut</option>
+          <option>Lofi</option>
+          <option>Others</option>
+        </select>
+        <button id="btnSearch">Search</button>
+      </div>
+
+      <div id="songsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <a class="cs" href="https://wa.me/6281234567890" target="_blank">💬 CS</a>
+
+  <script src="env.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
