@@ -20,16 +20,16 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCv02aaqErQMPgwSXFzdSGeXSp1vntgPMo",
-  authDomain: "music-uploader-4d853.firebaseapp.com",
-  projectId: "music-uploader-4d853",
-  storageBucket: "music-uploader-4d853.firebasestorage.app",
-  messagingSenderId: "691711279177",
-  appId: "1:691711279177:web:90135f4be20239df187f98"
+  apiKey: window.ENV.FIREBASE_API_KEY,
+  authDomain: window.ENV.FIREBASE_AUTH_DOMAIN,
+  projectId: window.ENV.FIREBASE_PROJECT_ID,
+  storageBucket: window.ENV.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: window.ENV.FIREBASE_MESSAGING_SENDER_ID,
+  appId: window.ENV.FIREBASE_APP_ID
 };
 
-const CLOUD_NAME = "dbjtr9zod";
-const UPLOAD_PRESET = "public-upload";
+const CLOUD_NAME = window.ENV.CLOUDINARY_CLOUD_NAME;
+const UPLOAD_PRESET = window.ENV.CLOUDINARY_UPLOAD_PRESET;
 
 /************************
  *  Inisialisasi Firebase
